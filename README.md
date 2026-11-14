@@ -6,7 +6,7 @@
 
 ## O que é
 
-**Certificador de cabo de rede metálico (simulado)**: mede os parâmetros elétricos por **categoria** (Cat 5e/6/6A com suas frequências), confere o **mapa de pinagem** (T568B, com detecção de **split pair**) e classifica o resultado com **veredito por parâmetro**, gerando um **laudo** textual. Equipamento virtual — o mesmo fluxo lógico de um FieldTester. É um laboratório educacional de redes.
+**Certificador de cabo de rede metálico (simulado)**: mede os parâmetros elétricos por **categoria** (Cat 5e/6/6A com suas frequências), confere o **mapa de pinagem** (T568B, com detecção de **split pair**) e classifica o resultado com **veredito por parâmetro**, gerando um **laudo** textual. Equipamento virtual, o mesmo fluxo lógico de um FieldTester. É um laboratório educacional de redes.
 
 ## Status
 
@@ -14,10 +14,10 @@ Laboratório educacional funcional e testado (84 testes). Medição com semente 
 
 ## Funcionalidades
 
-- **Medição** (`medicao.py`): `Perfil` (categoria, comprimento) + `medir(perfil, semente=SEMENTE_FIXA)` — parâmetros por frequência (`frequencias_da`).
+- **Medição** (`medicao.py`): `Perfil` (categoria, comprimento) + `medir(perfil, semente=SEMENTE_FIXA)`, parâmetros por frequência (`frequencias_da`).
 - **Mapa de pinagem** (`mapa.py`): `mapa_padrao('T568B')`, `conferir_mapa` e `detectar_split_pair` (pares cruzados); `ErroDeMapa`.
 - **Classificação** (`classificador.py`): `classificar(perfil, semente)` → `Veredito` (por parâmetro: passa/falha).
-- **Laudo** (`laudo.py`): `gerar_laudo` — resultado textual por cabo com o nome do equipamento (`_laudo_cabo`).
+- **Laudo** (`laudo.py`): `gerar_laudo`, resultado textual por cabo com o nome do equipamento (`_laudo_cabo`).
 - **CLI** (`certsim`): `testar` (perfil → laudo) e `cabos` (lista de cabos do cenário YAML).
 
 ## Arquitetura
@@ -42,7 +42,7 @@ flowchart LR
 
 ## Estrutura do repositório
 
-```
+```text
 certificador-cobre-simulado/
 ├── pyproject.toml · BRIEF.md
 ├── src/certsim/
@@ -77,9 +77,9 @@ PYTHONPATH=src python -m pytest tests/
 
 ## Decisões técnicas e trade-offs
 
-- **Simulação com semente fixa**: laudos reprodutíveis (determinísticos por chamada) — bom para validar a lógica de classificação.
-- **Frequências por categoria**: o modelo cobre Cat 5e/6/6A nos pontos principais (NEXT/FEXT/attenuation simplificados).
-- **Mapa T568B + split pair**: detecta o erro de pincagem mais comum em campo.
+- Simulação com semente fixa: laudos reprodutíveis (determinísticos por chamada), bom para validar a lógica de classificação.
+- Frequências por categoria: o modelo cobre Cat 5e/6/6A nos pontos principais (NEXT/FEXT/attenuation simplificados).
+- Mapa T568B + split pair: detecta o erro de pincagem mais comum em campo.
 
 ## Limitações conhecidas e roadmap
 
@@ -92,4 +92,4 @@ Projeto individual de Kelvin Oliveira, construído com agentes de IA orquestrado
 
 ## Licença e autor
 
-MIT — Copyright (c) 2026 Kelvin Rebelo de Oliveira. Autor: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfólio](https://kelvinoliveiracode.github.io/portfolio/)
+MIT. Copyright (c) 2026 Kelvin Rebelo de Oliveira. Autor: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfólio](https://kelvinoliveiracode.github.io/portfolio/)

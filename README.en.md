@@ -6,7 +6,7 @@
 
 ## What it is
 
-**A simulated copper-network cable certifier**: it measures the electrical parameters per **category** (Cat 5e/6/6A with their frequencies), checks the **pin map** (T568B, with **split-pair** detection) and classifies the result with a **verdict per parameter**, generating a textual **test report (laudo)**. Virtual equipment — the same logical flow as a field tester. It is an educational networking lab.
+**A simulated copper-network cable certifier**: it measures the electrical parameters per **category** (Cat 5e/6/6A with their frequencies), checks the **pin map** (T568B, with **split-pair** detection) and classifies the result with a **verdict per parameter**, generating a textual **test report (laudo)**. Virtual equipment, the same logical flow as a field tester. It is an educational networking lab.
 
 ## Status
 
@@ -14,10 +14,10 @@ An educational lab, working and tested (84 tests). Measurements use a fixed seed
 
 ## Features
 
-- **Measurement** (`medicao.py`): `Perfil` (category, length) + `medir(profile, seed=SEMENTE_FIXA)` — parameters per frequency (`frequencias_da`).
+- **Measurement** (`medicao.py`): `Perfil` (category, length) + `medir(profile, seed=SEMENTE_FIXA)`, parameters per frequency (`frequencias_da`).
 - **Pin map** (`mapa.py`): `mapa_padrao('T568B')`, `conferir_mapa` and `detectar_split_pair` (crossed pairs); `ErroDeMapa`.
 - **Classification** (`classificador.py`): `classificar(profile, seed)` → `Veredito` (per parameter: pass/fail).
-- **Report** (`laudo.py`): `gerar_laudo` — a textual result per cable with the equipment name (`_laudo_cabo`).
+- **Report** (`laudo.py`): `gerar_laudo`, a textual result per cable with the equipment name (`_laudo_cabo`).
 - **CLI** (`certsim`): `testar` (profile → report) and `cabos` (cable list from the scenario YAML).
 
 ## Architecture
@@ -42,7 +42,7 @@ flowchart LR
 
 ## Repository layout
 
-```
+```text
 certificador-cobre-simulado/
 ├── pyproject.toml · BRIEF.md
 ├── src/certsim/
@@ -77,9 +77,9 @@ PYTHONPATH=src python -m pytest tests/
 
 ## Technical decisions and trade-offs
 
-- **Simulation with a fixed seed**: reproducible reports (deterministic per call) — good for validating classification logic.
-- **Per-category frequencies**: the model covers Cat 5e/6/6A on the main parameters (simplified NEXT/FEXT/attenuation).
-- **T568B map + split pair**: catches the most common field miswiring.
+- Simulation with a fixed seed: reproducible reports (deterministic per call), good for validating classification logic.
+- Per-category frequencies: the model covers Cat 5e/6/6A on the main parameters (simplified NEXT/FEXT/attenuation).
+- T568B map + split pair: catches the most common field miswiring.
 
 ## Known limitations and roadmap
 
@@ -92,4 +92,4 @@ An individual project by Kelvin Oliveira, built with orchestrated AI agents and 
 
 ## License and author
 
-MIT — Copyright (c) 2026 Kelvin Rebelo de Oliveira. Author: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfolio](https://kelvinoliveiracode.github.io/portfolio/)
+MIT. Copyright (c) 2026 Kelvin Rebelo de Oliveira. Author: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfolio](https://kelvinoliveiracode.github.io/portfolio/)
